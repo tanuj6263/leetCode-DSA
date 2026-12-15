@@ -1,11 +1,24 @@
 class Solution {
     public int findMin(int[] nums) {
-        int  target= Integer.MAX_VALUE;
-        int ans= 0;
-        for(int i=0;i<nums.length;i++){
-             ans= Math.min(target,nums[i]);
-             target= ans;
+        int low = 0;
+        int high = nums.length - 1;
+        int target = Integer.MAX_VALUE;
+
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+
+            // Left half is sorted
+            if (nums[low] <= nums[mid]) {
+                target = Math.min(target, nums[low]);
+                low = mid + 1; // Search the unsorted right half
+            } 
+            // Right half is sorted
+            else {
+                target = Math.min(target, nums[mid]);
+                high = mid - 1; // Search the unsorted left half
+            }
         }
-      return ans;  
+
+        return target;
     }
 }
